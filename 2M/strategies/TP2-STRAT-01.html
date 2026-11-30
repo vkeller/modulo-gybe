@@ -581,12 +581,13 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-1">Exercice 1</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-2">Exercice 2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-3-lancement-d-un-de-a-jouer">Exercice 3 : lancement d’un dé à jouer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-pour-aller-plus-loin-somme-de-deux-des-a-jouer">Exercice 4 (pour aller plus loin) : Somme de deux dés à jouer</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-somme-de-deux-des-a-jouer">Exercice 4 : Somme de deux dés à jouer</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-1-les-combinaisons-et-leurs-probabilites">Exercice 4.1 : les combinaisons et leurs probabilités</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-2-simulation-monte-carlo-en-python">Exercice 4.2 : Simulation Monte-Carlo en Python</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-5-pour-aller-vraiment-plus-loin-roulette-francaise">Exercice 5 (pour aller vraiment plus loin) : Roulette française</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-5-pour-aller-plus-loin">Exercice 5 (pour aller plus loin)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-6-pour-aller-vraiment-plus-loin-roulette-francaise">Exercice 6 (pour aller vraiment plus loin) : Roulette française</a></li>
 </ul>
             </nav>
         </div>
@@ -664,8 +665,8 @@ document.write(`
 <p>Lorsqu’on lance un dé, on a <span class="math notranslate nohighlight">\(\frac{1}{6}\)</span> chance de tirer n’importe quel numéro entre <code class="docutils literal notranslate"><span class="pre">1</span></code> et <code class="docutils literal notranslate"><span class="pre">6</span></code>, soit <code class="docutils literal notranslate"><span class="pre">16.66</span> <span class="pre">%</span></code>.</p>
 <p>Utilisez un algorithme Monte-Carlo pour simuler le lancement d’un dé et approximer les <strong>probabilités</strong> pour chaque nombre.</p>
 </section>
-<section id="exercice-4-pour-aller-plus-loin-somme-de-deux-des-a-jouer">
-<h2>Exercice 4 (pour aller plus loin) : Somme de deux dés à jouer<a class="headerlink" href="#exercice-4-pour-aller-plus-loin-somme-de-deux-des-a-jouer" title="Link to this heading">#</a></h2>
+<section id="exercice-4-somme-de-deux-des-a-jouer">
+<h2>Exercice 4 : Somme de deux dés à jouer<a class="headerlink" href="#exercice-4-somme-de-deux-des-a-jouer" title="Link to this heading">#</a></h2>
 <p>Beaucoup de jeux de stratégie, de rôle ou de hasard demandent de tirer deux dés et de <strong>calculer la somme des deux dés</strong>. La probabilité de chaque combinaison est identique : c’est le hasard. Par contre il existe, pour chaque somme possible (de <code class="docutils literal notranslate"><span class="pre">2</span></code> à <code class="docutils literal notranslate"><span class="pre">12</span></code>), une ou plusieurs combinaisons possibles et donc des probabilités différentes.</p>
 <p>Dans cet exercice, nous allons simuler cette somme pour approximer les probabilités de chaque combinaison.</p>
 <section id="exercice-4-1-les-combinaisons-et-leurs-probabilites">
@@ -736,8 +737,16 @@ document.write(`
 </ul>
 </section>
 </section>
-<section id="exercice-5-pour-aller-vraiment-plus-loin-roulette-francaise">
-<h2>Exercice 5 (pour aller vraiment plus loin) : Roulette française<a class="headerlink" href="#exercice-5-pour-aller-vraiment-plus-loin-roulette-francaise" title="Link to this heading">#</a></h2>
+<section id="exercice-5-pour-aller-plus-loin">
+<h2>Exercice 5 (pour aller plus loin)<a class="headerlink" href="#exercice-5-pour-aller-plus-loin" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>modifiez votre programme pour qu’il tire un nombre quelconque de dés <code class="docutils literal notranslate"><span class="pre">nb_des</span></code></p></li>
+<li><p>reportez les valeurs <code class="docutils literal notranslate"><span class="pre">somme</span></code> et <code class="docutils literal notranslate"><span class="pre">probabilité</span></code> sur un graphique 2D dans Excel.</p></li>
+<li><p>A quelle courbe connue les points s’approchent lorsque le nombre de dé augmente ?</p></li>
+</ul>
+</section>
+<section id="exercice-6-pour-aller-vraiment-plus-loin-roulette-francaise">
+<h2>Exercice 6 (pour aller vraiment plus loin) : Roulette française<a class="headerlink" href="#exercice-6-pour-aller-vraiment-plus-loin-roulette-francaise" title="Link to this heading">#</a></h2>
 <p>Le jeu de la roulette au casino est un jeu de hasard consistant en en appareil où une bille, lancée par un croupier, termine sa course sur un numéro compris entre 0 et 36 (soit 37 numéros)</p>
 <p><img alt="tapis" src="../../_images/tapis_roulette.png" /></p>
 <p>Les <a class="reference external" href="https://fr.wikipedia.org/wiki/Roulette_(jeu_de_hasard)">règles de mise</a> sont assez complexes. Nous en retiendrons deux :</p>
@@ -749,7 +758,7 @@ document.write(`
 </li>
 <li><p>On peut mise sur un numéro :</p></li>
 </ul>
-<p>Votre travail : à l’ade d’un programme, simulez les chances de gain pour ces deux règles en sachant que le 0 appartient à la banque</p>
+<p>Votre travail : à l’ade d’un programme, simulez les chances de gain pour <strong>une</strong> de ces deux règles en sachant que le 0 appartient à la banque</p>
 </section>
 </section>
 
@@ -826,12 +835,13 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-1">Exercice 1</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-2">Exercice 2</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-3-lancement-d-un-de-a-jouer">Exercice 3 : lancement d’un dé à jouer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-pour-aller-plus-loin-somme-de-deux-des-a-jouer">Exercice 4 (pour aller plus loin) : Somme de deux dés à jouer</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-somme-de-deux-des-a-jouer">Exercice 4 : Somme de deux dés à jouer</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-1-les-combinaisons-et-leurs-probabilites">Exercice 4.1 : les combinaisons et leurs probabilités</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-4-2-simulation-monte-carlo-en-python">Exercice 4.2 : Simulation Monte-Carlo en Python</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-5-pour-aller-vraiment-plus-loin-roulette-francaise">Exercice 5 (pour aller vraiment plus loin) : Roulette française</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-5-pour-aller-plus-loin">Exercice 5 (pour aller plus loin)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-6-pour-aller-vraiment-plus-loin-roulette-francaise">Exercice 6 (pour aller vraiment plus loin) : Roulette française</a></li>
 </ul>
   </nav></div>
 
