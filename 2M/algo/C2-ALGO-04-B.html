@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>C2-ALGO-04-B : Parcours de graphes &#8212; Education Numérique Ecole de maturité</title>
+    <title>C2-ALGO-04-B : Algorithme de Dijkstra &#8212; Education Numérique Ecole de maturité</title>
   
   
   
@@ -288,7 +288,7 @@
 <li class="toctree-l2"><a class="reference internal" href="C2-ALGO-02.html">C2-ALGO-02 : Complexité des algorithmes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="C2-ALGO-03.html">C2-ALGO-03 : Complexité des algorithmes (suite)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="C2-ALGO-04-A.html">C2-ALGO-04-A : Introduction à la théorie des graphes</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">C2-ALGO-04-B : Parcours de graphes</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">C2-ALGO-04-B : Algorithme de Dijkstra</a></li>
 <li class="toctree-l2"><a class="reference internal" href="C2-ALGO-05.html">C2-ALGO-05 : Théorie des graphes, le voyageur de commerce</a></li>
 <li class="toctree-l2"><a class="reference internal" href="R2-ALGO-02.html">R1-ALGO-02 : Révision</a></li>
 <li class="toctree-l2"><a class="reference internal" href="R2-ALGO-04.html">R2-ALGO-04: Révision</a></li>
@@ -562,7 +562,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>C2-ALGO-04-B : Parcours de graphes</h1>
+    <h1>C2-ALGO-04-B : Algorithme de Dijkstra</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -580,11 +580,23 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exemple">Exemple</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creation-et-remplissage-du-tableau">Création et remplissage du tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creation-et-remplissage-du-tableau">Création et remplissage du tableau</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-1-initial">Etape 1 (initial)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-2">Etape 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-3">Etape 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-4">Etape 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-5">Etape 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-6">Etape 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Etape 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-7">Etape 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-8">Etape 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reconstruction-de-l-arbre">Reconstruction de l’arbre</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-1-dijkstra">Exercice 1 : Dijkstra</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-2-villes-suisses">Exercice 2 : Villes suisses</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-introductif-1">Exercice introductif 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Exercice 2 (villes suisses)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Exercice 2 (villes suisses)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-python-dijkstra">Code Python Dijkstra</a></li>
@@ -599,8 +611,8 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="c2-algo-04-b-parcours-de-graphes">
-<h1>C2-ALGO-04-B : Parcours de graphes<a class="headerlink" href="#c2-algo-04-b-parcours-de-graphes" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="c2-algo-04-b-algorithme-de-dijkstra">
+<h1>C2-ALGO-04-B : Algorithme de Dijkstra<a class="headerlink" href="#c2-algo-04-b-algorithme-de-dijkstra" title="Link to this heading">#</a></h1>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>Un graphe représente des sommets et des arêtes reliées ou non. Il est facile de représenter un graphe à l’aide d’une matrice d’adjacence.</p>
@@ -609,7 +621,7 @@ document.write(`
 <section id="exercice-introductif-chemin-le-plus-court-1">
 <h2>Exercice introductif : chemin le plus court 1<a class="headerlink" href="#exercice-introductif-chemin-le-plus-court-1" title="Link to this heading">#</a></h2>
 <p><img alt="ex1" src="../../_images/exercicegraphe1.png" /></p>
-<p>Quel est le chemin le plus court entre les sommets <code class="docutils literal notranslate"><span class="pre">D</span></code> et <code class="docutils literal notranslate"><span class="pre">H</span></code> ?</p>
+<p>Quel est le chemin le plus court entre les sommets <code class="docutils literal notranslate"><span class="pre">A</span></code> et <code class="docutils literal notranslate"><span class="pre">H</span></code> ?</p>
 </section>
 <section id="exercice-introductif-2-chemin-le-plus-cours-2">
 <h2>Exercice introductif 2 : chemin le plus cours 2 !<a class="headerlink" href="#exercice-introductif-2-chemin-le-plus-cours-2" title="Link to this heading">#</a></h2>
@@ -627,11 +639,11 @@ document.write(`
 <section id="algorithme-de-dijkstra">
 <h2>Algorithme de Dijkstra<a class="headerlink" href="#algorithme-de-dijkstra" title="Link to this heading">#</a></h2>
 <p>L’algorithme de Dijkstra consiste à partir d’un point (par exemple A) à trouver le chemin le plus court jusqu’à <strong>couvrir</strong> l’ensemble du graphe.</p>
-<p>On ne prend pas deux fois un chemin car on construit un <strong>arbre couvrant</strong>.</p>
+<p>On ne prend pas deux fois un chemin car on construit l’<strong>arbre des plus courts chemins</strong>.</p>
 <section id="etapes-de-l-algorithme-de-dijkstra-pour-trouver-le-plus-cours-chemin">
 <h3>Etapes de l’algorithme de Dijkstra pour trouver le plus cours chemin<a class="headerlink" href="#etapes-de-l-algorithme-de-dijkstra-pour-trouver-le-plus-cours-chemin" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
-<li><p>On initialise les distances : 0 pour le sommet de départ, infini pour les autres.</p></li>
+<li><p>On part du sommet initial</p></li>
 <li><p>On visite le sommet le plus proche non encore visité.</p></li>
 <li><p>On met à jour les distances pour ses voisins.</p></li>
 <li><p>On répète jusqu’à avoir visité tous les sommets.</p></li>
@@ -646,72 +658,952 @@ document.write(`
 </section>
 <section id="creation-et-remplissage-du-tableau">
 <h2>Création et remplissage du tableau<a class="headerlink" href="#creation-et-remplissage-du-tableau" title="Link to this heading">#</a></h2>
-<p>Construction de l’<strong>arbre recouvrant</strong> depuis le sommet <code class="docutils literal notranslate"><span class="pre">D</span></code></p>
+<p>Construction du tableau :</p>
+<ol class="arabic simple">
+<li><p>Une colonne par sommet</p></li>
+<li><p>Une ligne par sommet</p></li>
+</ol>
+<p>Dans notre exemple :</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head text-left"><p>Noeud</p></th>
-<th class="head text-left"><p>Coût</p></th>
-<th class="head text-left"><p>Prédécesseur</p></th>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p>A</p></td>
-<td class="text-left"><p>0</p></td>
-<td class="text-left"><p></p></td>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>B</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p>C</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">24</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">17</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">G</span></code></p></td>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>D</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p>E</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>F</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span>  <code class="docutils literal notranslate"><span class="pre">6</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p>G</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>H</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\infty\)</span> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">25</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">22</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">G</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Noeuds visités :</p>
+<p>Ensuite on rempli le tableau en suivant les règles suivantes :</p>
+<ol class="arabic simple">
+<li><p>On commence par le sommet initial</p></li>
+<li><p>On place dans la ligne le sommet ainsi que la somme des valeurs des arêtes depuis son prédécesseur</p></li>
+<li><p>On choisit la valeur la plus petite que l’on place sur une ligne et l’on ajoute des croix pour “annuler” la colonne</p></li>
+<li><p>On met à jour la valeur des chemins des sommets voisins</p></li>
+<li><p>L’algorithme s’arrête lorsque tous les sommets ont été visité</p></li>
+</ol>
+<p>Dans notre exemple : Sommet initial <code class="docutils literal notranslate"><span class="pre">A</span></code></p>
+<section id="etape-1-initial">
+<h3>Etape 1 (initial)<a class="headerlink" href="#etape-1-initial" title="Link to this heading">#</a></h3>
+<p>valeur pour <code class="docutils literal notranslate"><span class="pre">A</span></code> : <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head text-left"><p>Noeud, coût</p></th>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">E,</span> <span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">A,</span> <span class="pre">10</span></code> , <code class="docutils literal notranslate"><span class="pre">F,</span> <span class="pre">12</span></code> , <code class="docutils literal notranslate"><span class="pre">B,</span> <span class="pre">12</span></code>, <code class="docutils literal notranslate"><span class="pre">F,</span> <span class="pre">6</span></code>, <code class="docutils literal notranslate"><span class="pre">G,</span> <span class="pre">10</span></code>, <code class="docutils literal notranslate"><span class="pre">C,</span> <span class="pre">24</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">C,</span> <span class="pre">17</span></code>, <code class="docutils literal notranslate"><span class="pre">H,</span> <span class="pre">25</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">H,</span> <span class="pre">22</span></code></p></td>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Ainsi l’arbre recouvrant depuis le sommet <code class="docutils literal notranslate"><span class="pre">D</span></code> est formé des segments :</p>
+</section>
+<section id="etape-2">
+<h3>Etape 2<a class="headerlink" href="#etape-2" title="Link to this heading">#</a></h3>
+<p>deux voisins : <code class="docutils literal notranslate"><span class="pre">B</span></code> et <code class="docutils literal notranslate"><span class="pre">D</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-3">
+<h3>Etape 3<a class="headerlink" href="#etape-3" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">B</span></code> (3). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">B</span></code> (vers <code class="docutils literal notranslate"><span class="pre">C</span></code> (3+12) et <code class="docutils literal notranslate"><span class="pre">E</span></code> (3+8))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-4">
+<h3>Etape 4<a class="headerlink" href="#etape-4" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">D</span></code> (10). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">D</span></code> (vers <code class="docutils literal notranslate"><span class="pre">E</span></code> (10+4) et <code class="docutils literal notranslate"><span class="pre">F</span></code> (10+12))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-5">
+<h3>Etape 5<a class="headerlink" href="#etape-5" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">E</span></code> (11). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">E</span></code> (vers <code class="docutils literal notranslate"><span class="pre">F</span></code> (3+8+2) et <code class="docutils literal notranslate"><span class="pre">G</span></code> (3+8+6))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-6">
+<h3>Etape 6<a class="headerlink" href="#etape-6" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">F</span></code> (13). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">F</span></code> (vers <code class="docutils literal notranslate"><span class="pre">G</span></code> (3+8+6))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17F</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id1">
+<h3>Etape 6<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p><strong>Remarque :</strong> il y a deux chemins les plus courts avec la même valeur entre <code class="docutils literal notranslate"><span class="pre">A</span></code> et <code class="docutils literal notranslate"><span class="pre">G</span></code> (17) via <code class="docutils literal notranslate"><span class="pre">E</span></code> et via <code class="docutils literal notranslate"><span class="pre">F</span></code></p>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">C</span></code> (15). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">C</span></code> (vers <code class="docutils literal notranslate"><span class="pre">G</span></code> (3+12+7) et vers <code class="docutils literal notranslate"><span class="pre">H</span></code> (3+12+5))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17F</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>22C</p></td>
+<td class="text-center"><p>20C</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-7">
+<h3>Etape 7<a class="headerlink" href="#etape-7" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">G</span></code> (17). On met à jour les valeurs des chemins depuis <code class="docutils literal notranslate"><span class="pre">G</span></code> (vers <code class="docutils literal notranslate"><span class="pre">H</span></code> (3+8+6+15))</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17F</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>22C</p></td>
+<td class="text-center"><p>20C</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>32G</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="etape-8">
+<h3>Etape 8<a class="headerlink" href="#etape-8" title="Link to this heading">#</a></h3>
+<p>Plus court chemin vers <code class="docutils literal notranslate"><span class="pre">H</span></code> (20). Tous les chemins ont été visités</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">F</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">G</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0A</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>3A</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>10A</p></td>
+<td class="text-center"><p>14D</p></td>
+<td class="text-center"><p>22D</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>11B</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>13E</p></td>
+<td class="text-center"><p>17F</p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>15B</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>22C</p></td>
+<td class="text-center"><p>20C</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>17E</p></td>
+<td class="text-center"><p>32G</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>X</p></td>
+<td class="text-center"><p>20C</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="reconstruction-de-l-arbre">
+<h3>Reconstruction de l’arbre<a class="headerlink" href="#reconstruction-de-l-arbre" title="Link to this heading">#</a></h3>
+<p>Ainsi l’arbre recouvrant depuis le sommet <code class="docutils literal notranslate"><span class="pre">A</span></code> est formé des segments :</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">B</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">D</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">E</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">G</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">D</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">A</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">E</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">A</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">F</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">E</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">G</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">E</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">H</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">E</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">E</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">G</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">H</span></code></p></li>
 </ul>
+<p><strong>Remarque</strong> si le graphe possède <code class="docutils literal notranslate"><span class="pre">n</span></code> sommets, alors il y aura <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> arcs qui décrivent l’arbre des chemins les plus courts</p>
+</section>
 </section>
 <section id="exercice-1-dijkstra">
 <h2>Exercice 1 : Dijkstra<a class="headerlink" href="#exercice-1-dijkstra" title="Link to this heading">#</a></h2>
@@ -735,8 +1627,8 @@ document.write(`
 <p>Voici une solution :</p>
 <p><img alt="ex2sol" src="../../_images/exercicegraphe2.png" /></p>
 </section>
-<section id="id1">
-<h3>Exercice 2 (villes suisses)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Exercice 2 (villes suisses)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>Voici la matrice d’adjacence entre les villes</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1078,11 +1970,23 @@ H 	 22
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exemple">Exemple</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creation-et-remplissage-du-tableau">Création et remplissage du tableau</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creation-et-remplissage-du-tableau">Création et remplissage du tableau</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-1-initial">Etape 1 (initial)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-2">Etape 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-3">Etape 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-4">Etape 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-5">Etape 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-6">Etape 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Etape 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-7">Etape 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#etape-8">Etape 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reconstruction-de-l-arbre">Reconstruction de l’arbre</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-1-dijkstra">Exercice 1 : Dijkstra</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-2-villes-suisses">Exercice 2 : Villes suisses</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercice-introductif-1">Exercice introductif 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Exercice 2 (villes suisses)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Exercice 2 (villes suisses)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-python-dijkstra">Code Python Dijkstra</a></li>
